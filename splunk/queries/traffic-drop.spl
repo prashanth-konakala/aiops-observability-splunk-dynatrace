@@ -1,0 +1,5 @@
+index=app_logs sourcetype=app:json
+| timechart span=5m count AS requests BY service
+| streamstats window=12 avg(requests) AS baseline
+| eval drop_pct=round(100*(baseline-requests)/baseline,1)
+| where drop_pct > 40 AND baseline > 100

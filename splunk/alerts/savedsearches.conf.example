@@ -1,0 +1,8 @@
+[high_error_rate_example]
+search = index=app_logs level=ERROR | stats count AS errors BY service
+cron_schedule = */5 * * * *
+enableSched = 1
+alert.severity = 4
+alert.suppress = 1
+alert.suppress.period = 30m
+description = Example only - replace index and thresholds before use.

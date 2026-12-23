@@ -1,0 +1,10 @@
+{
+  "name": "Example - SLO Overview",
+  "description": "Availability and latency objectives for one example service.",
+  "tiles": [
+    {"name": "Availability SLO (30d)", "target_pct": 99.9, "visualization": "single-value"},
+    {"name": "Latency SLO p95 < 800ms", "target_pct": 95.0, "visualization": "single-value"},
+    {"name": "Error budget remaining", "visualization": "bar"}
+  ],
+  "timeframe": "-30d"
+}

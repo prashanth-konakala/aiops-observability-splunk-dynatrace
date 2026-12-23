@@ -1,0 +1,5 @@
+index=app_logs sourcetype=app:json level=ERROR earliest=-24h
+| stats count AS occurrences, latest(_time) AS last_seen
+        BY service, error_code, message
+| sort - occurrences
+| head 20

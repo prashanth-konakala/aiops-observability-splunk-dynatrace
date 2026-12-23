@@ -1,0 +1,20 @@
+# Example alert definitions. Tune thresholds to your own baselines.
+alerts:
+  - name: high-error-rate
+    query_file: ../queries/error-rate-by-service.spl
+    schedule: "*/5 * * * *"
+    condition: "error_rate_pct > 2 for 2 consecutive windows"
+    severity: critical
+    runbook: ../../docs/runbook.md
+  - name: slow-requests-p95
+    query_file: ../queries/slow-requests-p95.spl
+    schedule: "*/10 * * * *"
+    condition: "p95_ms > 800"
+    severity: warning
+    runbook: ../../docs/runbook.md
+  - name: failed-login-spike
+    query_file: ../queries/failed-logins.spl
+    schedule: "*/15 * * * *"
+    condition: "failures > 50 in 15 minutes"
+    severity: warning
+    runbook: ../../docs/runbook.md

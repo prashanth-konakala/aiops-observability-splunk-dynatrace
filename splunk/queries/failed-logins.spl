@@ -1,0 +1,6 @@
+index=auth_logs action=login outcome=failure
+| bin _time span=15m
+| stats count AS failures, dc(user) AS distinct_users,
+        dc(src_ip) AS distinct_ips BY _time
+| where failures > 50
+| sort - failures

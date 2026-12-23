@@ -1,0 +1,8 @@
+{
+  "name": "Example alert profile",
+  "rules": [
+    {"problem_type": "ERROR_RATE_INCREASE", "severity": "critical", "delay_minutes": 5, "notify": "on-call"},
+    {"problem_type": "SLOWDOWN", "severity": "warning", "delay_minutes": 10, "notify": "service-owner"}
+  ],
+  "notes": "Example only. Map severities to your own escalation policy."
+}

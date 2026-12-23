@@ -1,0 +1,12 @@
+{
+  "name": "Example - Service Health",
+  "description": "Fictional example dashboard. Replace entity filters before use.",
+  "tiles": [
+    {"name": "Request rate", "metric": "builtin:service.requestCount.total", "visualization": "line"},
+    {"name": "Error rate %", "metric": "builtin:service.errors.total.rate", "visualization": "line", "threshold_warning": 1.0, "threshold_critical": 2.0},
+    {"name": "Response time p95", "metric": "builtin:service.response.time", "visualization": "line", "aggregation": "p95"},
+    {"name": "CPU saturation", "metric": "builtin:host.cpu.usage", "visualization": "line"}
+  ],
+  "timeframe": "-2h",
+  "refresh": "1m"
+}

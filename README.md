@@ -1,59 +1,41 @@
-# AIOps Observability with Splunk & Dynatrace
+# AIOps Observability with Splunk and Dynatrace
 
-**In plain English:** giving a service a health-monitoring system — like a fitness tracker for software — so problems are spotted early, explained clearly and sometimes fixed automatically, before users notice.
+Plain-English examples for watching applications, spotting problems early,
+and alerting the right people before users notice.
 
-> Status: learning/portfolio case study in progress. It explains an approach from my public profile; it is not production code and contains no internal employer details.
+## What is in here?
 
-## Why it matters
+- **Splunk SPL queries** (`splunk/queries/`) — ready-to-adapt searches for
+  errors, slow requests, failed logins, and traffic drops.
+- **Dynatrace dashboard examples** (`dynatrace/dashboards/`) — JSON you can
+  import or copy as a starting point for service health dashboards.
+- **Alert rules** (`splunk/alerts/`, `dynatrace/alerts/`) — example
+  thresholds with clear severity and runbook links.
+- **Anomaly detection in Python** (`python/`) — a small, dependency-free
+  example that flags values far from their recent average.
+- **Docs** (`docs/`) — architecture, getting started, and an incident runbook.
 
-Modern services produce enormous amounts of data about their own health. Without good monitoring, teams only learn about problems when users complain — the slowest and most expensive way to find out.
+## Quick start
 
-## The problem
-
-- Too many alerts, most of them noise, so real problems get missed
-- Logs and metrics scattered across tools, making causes hard to find
-- Issues detected late, after users are already affected
-
-## The approach
-
-1. **Dashboards** that show service health at a glance, in business terms (are users succeeding?) not just technical ones.
-2. **Anomaly detection** — software that learns what "normal" looks like and flags unusual behaviour, instead of fixed thresholds.
-3. **Event correlation** — grouping related alerts into one incident with a likely cause, instead of fifty separate alarms.
-4. **Predictive monitoring** — spotting trends (for example, a resource slowly filling up) and warning before failure.
-5. **Automated remediation** — for known, safe fixes, letting automation restart or scale a component without waiting for a human.
-
-This combination is often called **AIOps**: using AI-assisted analysis to run IT operations more reliably.
-
-## Tools, explained simply
-
-- **Splunk** — searches and analyses log data (the diary entries software writes) to find patterns and causes
-- **Dynatrace** — watches applications end to end, traces each user request and pinpoints where it slowed down or failed
-- **SLOs/SLIs** — agreed health targets and the measurements behind them, so alerts mean "users are affected", not just "a graph moved"
-
-## How it flows
-
-```text
-Service logs + metrics + traces -> Splunk & Dynatrace -> dashboards
-                                                        -> anomaly detection
-                                                        -> correlated incident + likely cause
-                                                        -> alert team, or auto-fix if safe
+```bash
+python3 python/anomaly_detection.py examples/sample_metrics.csv
+python3 -m unittest discover -s tests -v
 ```
 
-## Results (from my public profile)
+No third-party packages are required for the Python example.
 
-- Part of operating a multi-region AWS platform at **99.99% uptime**
-- Contributed to **30% faster incident recovery (MTTR)** through earlier detection and clearer causes
+## How to adapt it
 
-## Roadmap
+1. Replace example index, sourcetype, service, and host names with yours.
+2. Tune thresholds against at least two weeks of normal traffic.
+3. Link every alert to a runbook step a responder can actually follow.
+4. Review alerts monthly: delete noisy ones, tighten missed ones.
 
-- [x] Case-study write-up
-- [ ] Example dashboard layout and key panels
-- [ ] Sample alert rules tied to SLOs
-- [ ] Example anomaly-detection and auto-remediation scenarios
+## Safety note
 
-## Author
+All names, hosts, and data in this repo are fictional examples. Do not put
+real customer data, tokens, or internal hostnames in queries or dashboards.
 
-Prashanth Konakala — DevOps & Site Reliability Engineer
+## License
 
-- GitHub: https://github.com/prashanth-konakala
-- LinkedIn: https://www.linkedin.com/in/prashanth-konakala-15929962
+MIT — see [LICENSE](LICENSE).

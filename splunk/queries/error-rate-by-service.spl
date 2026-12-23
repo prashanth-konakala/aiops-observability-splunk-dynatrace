@@ -1,0 +1,10 @@
+index=app_logs sourcetype=app:json level IN (ERROR,FATAL)
+| bin _time span=5m
+| stats count AS errors BY _time, service
+| join _time, service [
+    search index=app_logs sourcetype=app:json
+    | bin _time span=5m
+    | stats count AS total BY _time, service ]
+| eval error_rate_pct=round(100*errors/total,2)
+| where error_rate_pct > 2
+| sort - _time

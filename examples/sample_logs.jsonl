@@ -1,0 +1,3 @@
+{"level":"INFO","service":"checkout","message":"ok"}
+{"level":"ERROR","service":"checkout","message":"timeout"}
+{"level":"INFO","service":"search","message":"ok"}
